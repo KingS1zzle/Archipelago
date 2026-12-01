@@ -39,17 +39,17 @@ class PocketMuuMuuClient(BizHawkClient):
             save_data = (await bizhawk.read(ctx.bizhawk_ctx,[(0x010994, 1, "MainRAM")]))[0] # DropZone Star 1 - Check
 
             # Check locations
-            if save_data[0] & 0x01 and 7700101 not in ctx.checked_locations:
+            if save_data[0] & 0x01 and 1613130101 not in ctx.checked_locations:
                 await ctx.send_msgs([{
                     "cmd": "LocationChecks",
-                    "locations": [7700101]
+                    "locations": [1613130101]
                 }])
 
             # Give received items, one per loop
             if self.items_applied < len(ctx.items_received): # Checks if there are any items that need to be applyed
                 item = ctx.items_received[self.items_applied]
 
-                if item.item == 7700001:  # Money (500)
+                if item.item == 1613130001:  # Money (500)
                     mu_bytes = (await bizhawk.read(ctx.bizhawk_ctx, [(0x010814, 4, "MainRAM")]))[0]
                     mu = int.from_bytes(mu_bytes, "little")
                     mu = mu + 1

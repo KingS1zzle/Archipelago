@@ -33,13 +33,11 @@ class PocketMuuMuuWorld(World):
     def create_items(self) -> None:
         items.create_all_items(self)
 
-    def create_item(self, name: str) -> items.APQuestItem:
+    def create_item(self, name: str) -> items.PPMItem:
         return items.create_item_with_correct_classification(self, name)
 
     def get_filler_item_name(self) -> str:
         return items.get_random_filler_item_name(self)
 
-    #def fill_slot_data(self) -> Mapping[str, Any]:
-    #    return self.options.as_dict(
-    #        "hard_mode", "hammer", "extra_starting_chest", "confetti_explosiveness", "player_sprite"
-    #    )
+    def fill_slot_data(self) -> Mapping[str, Any]:
+        return self.options.as_dict("goal", "goal_rank", "goal_star_count", "starting_mu")

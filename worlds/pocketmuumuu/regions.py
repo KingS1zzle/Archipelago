@@ -33,7 +33,7 @@ def create_all_regions(world: PocketMuuMuuWorld) -> None:
     world.multiworld.regions += regions
 
 def connect_regions(world: PocketMuuMuuWorld) -> None:
-    islands  = world.get_region("Islands")
+    islands = world.get_region("Islands")
     izakaya = world.get_region("Izakaya Island")
     market = world.get_region("MuuMuu Market")
     dojo = world.get_region("Aloha Dojo")
@@ -48,7 +48,6 @@ def connect_regions(world: PocketMuuMuuWorld) -> None:
     construction = world.get_region("MuuMuu Construction")
     park = world.get_region("MuuMuu Park")
     black = world.get_region("Black Market")
-
 
     #Areas from island select
     islands.connect(izakaya, "Islands to Izakaya Island")

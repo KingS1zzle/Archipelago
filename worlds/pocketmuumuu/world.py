@@ -1,11 +1,14 @@
+from __future__ import annotations
+
 from collections.abc import Mapping
 from typing import Any
 
 from worlds.AutoWorld import World
 
-# Imports of your world's files must be relative.
 from . import items, locations, regions, rules, web_world
 from . import options as pmm_options
+from .locations import location_table
+from .items import item_table
 
 class PocketMuuMuuWorld(World):
     """
@@ -18,8 +21,8 @@ class PocketMuuMuuWorld(World):
     options_dataclass = pmm_options.PMMOptions
     options: pmm_options.PMMOptions
 
-    location_name_to_id = locations.LOCATION_NAME_TO_ID
-    item_name_to_id = items.ITEM_NAME_TO_ID
+    location_name_to_id = location_table
+    item_name_to_id = item_table
 
     origin_region_name = "Islands"
 
@@ -33,11 +36,11 @@ class PocketMuuMuuWorld(World):
     def create_items(self) -> None:
         items.create_all_items(self)
 
-    def create_item(self, name: str) -> items.PPMItem:
-        return items.create_item_with_correct_classification(self, name)
+    def create_item(self, name: str) -> items.PMMItem:
+        return items.new_item(self, name)
 
     def get_filler_item_name(self) -> str:
-        return items.get_random_filler_item_name(self)
+        return items.random_filler_item(self)
 
     def fill_slot_data(self) -> Mapping[str, Any]:
-        return self.options.as_dict("goal", "goal_rank", "goal_star_count", "starting_mu")
+        return self.options.as_dict("goal", "goal_rank", "goal_star_count", "starting_mu", "disable_star_hints")

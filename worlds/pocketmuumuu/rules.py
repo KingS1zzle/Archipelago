@@ -10,8 +10,8 @@ from .options import Goal
 if TYPE_CHECKING:
     from .world import PocketMuuMuuWorld
 
-can_reach_sleepingmuu = Has(names.C11_U) | Has(names.P2_U)
-can_reach_jumpshoes = Has(names.C18_U) & (Has(names.P2_U) | (Has(names.C13_U) & (Has(names.C7_U) | Has(names.C4_U))))
+can_reach_sleepingmuu = Has(names.C11_U)
+can_reach_jumpshoes = Has(names.C18_U) & Has(names.C13_U) & (Has(names.C7_U) | Has(names.C4_U))
 can_reach_rachel = Has(names.C17_U) & Has(names.C1_U)
 
 all_pocket_games = [
@@ -37,7 +37,7 @@ all_pocket_tools = [
     names.PT25_U, names.PT26_U, names.PT27_U, names.PT28_U, names.PT29_U, names.PT30_U,
 ]
 
-goal_rank_stars = [5, 15, 27, 41, 57, 75, 95, 117, 143, 173, 213]
+goal_rank_stars = [0, 5, 15, 27, 41, 57, 75, 95, 117, 143, 173, 213]
 
 def set_all_rules(world: PocketMuuMuuWorld) -> None:
     set_all_entrance_rules(world)
@@ -60,7 +60,7 @@ def set_all_entrance_rules(world: PocketMuuMuuWorld) -> None:
     world.set_rule(rookie_to_player, Has("Star", count=41))
     world.set_rule(player_to_pro, Has("Star", count=57))
     world.set_rule(pro_to_ace, Has("Star", count=75))
-    world.set_rule(market_to_lotto, Has("Sleeping MuuMuu Woken"))
+    world.set_rule(market_to_lotto, Has(names.L_U))
     world.set_rule(park_to_black, Has(names.C1_U))
 
 def set_game_rules(world: PocketMuuMuuWorld, unlock: str, star1: str, star2: str, star3: str, hint: str) -> None:
@@ -74,12 +74,11 @@ def set_game_rules(world: PocketMuuMuuWorld, unlock: str, star1: str, star2: str
     world.set_rule(world.get_location(hint), can_play) #If player has PG, can buy hint
 
 def set_all_location_rules(world: PocketMuuMuuWorld) -> None:
-    world.set_rule(world.get_location(names.S2), Has(names.PG71_U)) #Receving the 2nd starter game from Baron, after earning all 3 stars in Safe Buster
+    world.set_rule(world.get_location(names.S1), Has(names.PG71_U)) #Receiving the 2nd starter game from Baron, after earning all 3 stars in Safe Buster
 
     #Sleeping MuuMuu
     world.set_rule(world.get_location(names.P1_W), can_reach_sleepingmuu)
     world.set_rule(world.get_location(names.PT2_P), can_reach_sleepingmuu)
-    world.set_rule(world.get_location("Sleeping MuuMuu Woken (Event)"), can_reach_sleepingmuu)
     #Jump Shoes box
     world.set_rule(world.get_location(names.P2_P), can_reach_jumpshoes)
     #Rachel A.I. box
@@ -167,30 +166,24 @@ def set_all_location_rules(world: PocketMuuMuuWorld) -> None:
     set_game_rules(world, names.PG64_U, names.PG64_S1, names.PG64_S2, names.PG64_S3, names.PG64_H)  #Three Legged Race
     set_game_rules(world, names.PG65_U, names.PG65_S1, names.PG65_S2, names.PG65_S3, names.PG65_H)  #Independent Tank Unit
     set_game_rules(world, names.PG66_U, names.PG66_S1, names.PG66_S2, names.PG66_S3, names.PG66_H)  #Swing Jumper
-    set_game_rules(world, names.PG67_U, names.PG67_S1, names.PG67_S2, names.PG67_S3, names.PG67_H)  #Weather Forcast Battle
+    set_game_rules(world, names.PG67_U, names.PG67_S1, names.PG67_S2, names.PG67_S3, names.PG67_H)  #Weather Forecast Battle
     set_game_rules(world, names.PG68_U, names.PG68_S1, names.PG68_S2, names.PG68_S3, names.PG68_H)  #Boat Race
     set_game_rules(world, names.PG69_U, names.PG69_S1, names.PG69_S2, names.PG69_S3, names.PG69_H)  #3D Maze
     set_game_rules(world, names.PG70_U, names.PG70_S1, names.PG70_S2, names.PG70_S3, names.PG70_H)  #Jungle Treasure
     set_game_rules(world, names.PG71_U, names.PG71_S1, names.PG71_S2, names.PG71_S3, names.PG71_H)  #Safe Buster
 
-
 def set_completion_condition(world: PocketMuuMuuWorld) -> None:
-    #The victory event's rule depends on the Goal the player chose in their YAML
     goal = world.options.goal.value
     victory = world.get_location("Pocket Game Master")
 
-    if goal == Goal.option_rank:
-        #Reach the chosen rank, which needs a set number of stars
+    if goal == Goal.option_rank: #Goal set by player, what rank is needed for victory.
         stars_needed = goal_rank_stars[world.options.goal_rank.value]
         world.set_rule(victory, Has("Star", count=stars_needed))
-    elif goal == Goal.option_single_star:
-        #Owning every PocketGame means you can earn a star in each one
+    elif goal == Goal.option_single_star: #Goal for just having at least 1 star in each PocketGame
         world.set_rule(victory, HasAll(*all_pocket_games))
-    elif goal == Goal.option_custom_star:
-        #Earn the number of stars the player chose
+    elif goal == Goal.option_custom_star: #Goal set by player, how many stars to collect
         world.set_rule(victory, Has("Star", count=world.options.goal_star_count.value))
-    elif goal == Goal.option_all_pocketstation:
-        #Own every PocketGame and PocketTool
+    elif goal == Goal.option_all_pocketstation: #Goal for just owning all PocketGames & PocketTools
         world.set_rule(victory, HasAll(*all_pocket_games, *all_pocket_tools))
 
     world.set_completion_rule(Has("Victory"))

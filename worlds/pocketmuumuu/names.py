@@ -1,21 +1,21 @@
 
 #Money - Fillers
-Mu1 = "Mu (1)"
-Mu25 = "Mu (25)"
-Mu50 = "Mu (50)"
-Mu100 = "Mu (100)"
-Mu500 = "Mu (500)"
-Mu1000 = "Mu (1000)"
-Mu2500 = "Mu (2500)"
-Mu5000 = "Mu (5000)"
+MU1 = "Mu (1)"
+MU25 = "Mu (25)"
+MU50 = "Mu (50)"
+MU100 = "Mu (100)"
+MU500 = "Mu (500)"
+MU1000 = "Mu (1000)"
+MU2500 = "Mu (2500)"
+MU5000 = "Mu (5000)"
 
 #Money - Traps
-Tax5 = "Mu Tax (5%) - Trap"
-Tax15 = "Mu Tax (15%) - Trap"
-Tax25 = "Mu Tax (25%) - Trap"
+TAX5 = "Mu Tax (5%) - Trap"
+TAX15 = "Mu Tax (15%) - Trap"
+TAX25 = "Mu Tax (25%) - Trap"
 
 #Frame Swap - Trap
-FrameSwap = "Frame Swap - Trap"
+FS = "Frame Swap - Trap"
 
 #Time - Useful
 T1 = "Time Change - Morning"
@@ -34,7 +34,7 @@ D3 = "Pocket Collector - Rank Up" #Earn 15 total stars
 D4 = "Pocket Rookie - Rank Up" #Earn 27 total stars
 D5 = "Pocket Player - Rank Up" #Earn 41 total stars
 D6 = "Pocket Game Pro - Rank Up" #Earn 57 total stars
-D7 = "Pocket Ace - Rank Up" #Earn 75 total stars, this is the last rank that unlocks all PocketStation to be accessable
+D7 = "Pocket Ace - Rank Up" #Earn 75 total stars, this is the last rank that unlocks all PocketStation to be accessible
 D8 = "Pocket Captain - Rank Up" #Earn 95 total stars
 D9 = "Pocket Hero - Rank Up" #Earn 117 total stars
 D10 = "Pocket Medalist - Rank Up" #Earn 143 total stars
@@ -126,7 +126,7 @@ P3 = "Rachel A.I."
 P3_U = "Rachel A.I. - Unlocked"
 P3_P = "Rachel A.I. - Found"
 
-#L = Lottery can only be unlocked by waking up the Sleeping MuuMuu, he will be the MuuMuu who operates the Lotto stand.
+#Unlocking Lottery is a item placed
 L = "MuuMuu Lottery"
 L_U = "MuuMuu Lottery - Unlocked"
 
@@ -167,8 +167,11 @@ L9 = "Space Frame"
 L9_U = "Space Frame - Unlocked"
 L9_P = "Space Frame - Won"
 
+L10 = "Pocket Station Frame"
+L10_U = "Pocket Station Frame - Unlocked"
+L10_P = "Pocket Station Frame - Won"
 
-# -------------------------------------------------------- Pocket Tools -------------------------------------------
+#-------------------------------------------------------- Pocket Tools -------------------------------------------
 PT1 = "Calculator"
 PT1_U = "Calculator - Unlocked"
 PT1_P = "Calculator - Purchased" #Can be bought or won by Lottery
@@ -319,10 +322,9 @@ PT30_U = "Weapon Light - Unlocked"
 PT30_P = "Weapon Light - Won" #Can only be won in the Lottery
 PT30_RP = "Weapon Light - Played"
 
-# -------------------------------------------------------- Pocket Games -------------------------------------------
+#-------------------------------------------------------- Pocket Games -------------------------------------------
 #Starter Pocket Games
-S1 = "Starting Pocket Game"                    #Pick Quarky or Auto Racing at the start of the game
-S2 = "Second Starter - Baron Aloha's Gift"     #From Baron Aloha after mastering Safe Buster
+S1 = "Second Starter - Baron Aloha's Gift" #From Baron Aloha after mastering Safe Buster
 
 PG1 = "Black Jack"
 PG1_U = "Black Jack - Unlocked"
@@ -982,15 +984,15 @@ PG66_H = "Swing Jumper - Hint Purchased"
 PG66_HU = "Swing Jumper - Hint Unlocked"
 PG66_RP = "Swing Jumper - Played"
 
-PG67 = "Weather Forcast Battle"
-PG67_U = "Weather Forcast Battle - Unlocked"
-PG67_P = "Weather Forcast Battle - Purchased" #Can be bought or won by Lottery
-PG67_S1 = "Weather Forcast Battle - Star 1"
-PG67_S2 = "Weather Forcast Battle - Star 2"
-PG67_S3 = "Weather Forcast Battle - Star 3"
-PG67_H = "Weather Forcast Battle - Hint Purchased"
-PG67_HU = "Weather Forcast Battle - Hint Unlocked"
-PG67_RP = "Weather Forcast Battle - Played"
+PG67 = "Weather Forecast Battle"
+PG67_U = "Weather Forecast Battle - Unlocked"
+PG67_P = "Weather Forecast Battle - Purchased" #Can be bought or won by Lottery
+PG67_S1 = "Weather Forecast Battle - Star 1"
+PG67_S2 = "Weather Forecast Battle - Star 2"
+PG67_S3 = "Weather Forecast Battle - Star 3"
+PG67_H = "Weather Forecast Battle - Hint Purchased"
+PG67_HU = "Weather Forecast Battle - Hint Unlocked"
+PG67_RP = "Weather Forecast Battle - Played"
 
 PG68 = "Boat Race"
 PG68_U = "Boat Race - Unlocked"

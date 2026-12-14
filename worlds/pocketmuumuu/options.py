@@ -34,6 +34,14 @@ class StartingMu(Range):
     range_end = 500000
     default = 10000
 
+class DisableStarHints(Toggle):
+    """
+    When you buy a game specific hint from Baron you will always receive 3 hints.
+    Each hint corresponds to what gets sent under that star's check.
+    If you rather keep the checks a secret, enable this option.
+    """
+    display_name = "Disable Star Hints"
+
 class Goal(Choice):
     """
     What you need to do to win.
@@ -47,7 +55,7 @@ class Goal(Choice):
     option_single_star = 1
     option_custom_star = 2
     option_all_pocketstation = 3
-    default = 0
+    default = 3
 
 class GoalRank(Choice):
     """
@@ -65,18 +73,18 @@ class GoalRank(Choice):
     Game Master - all 213 stars needed.
     """
     display_name = "Goal Rank"
-    option_gamer = 0
-    option_collector = 1
-    option_rookie = 2
-    option_player = 3
-    option_game_pro = 4
-    option_ace = 5
-    option_captain = 6
-    option_hero = 7
-    option_medalist = 8
-    option_champion = 9
-    option_game_master = 10
-    default = 10
+    option_gamer = 1
+    option_collector = 2
+    option_rookie = 3
+    option_player = 4
+    option_game_pro = 5
+    option_ace = 6
+    option_captain = 7
+    option_hero = 8
+    option_medalist = 9
+    option_champion = 10
+    option_game_master = 11
+    default = 11
 
 class GoalStarCount(Range):
     """
@@ -87,11 +95,20 @@ class GoalStarCount(Range):
     range_end = 213
     default = 100
 
+class TrapChance(Range):
+    """
+    Percentage chance that any filler item will be a trap instead of Mu.
+    """
+    display_name = "Trap Chance"
+    range_start = 0
+    range_end = 75
+    default = 0
+
 class Tax5Weight(Range):
     """
-    How often the 5% Tax trap appears compared to the other traps.
+    How often the 5% Tax appears.
     Higher numbers make it more common. 0 removes it.
-    Only matters when Trap Chance is above 0.
+    Only used when Trap Chance is above 0.
     """
     display_name = "Tax 5% Trap Weight"
     range_start = 0
@@ -100,9 +117,9 @@ class Tax5Weight(Range):
 
 class Tax15Weight(Range):
     """
-    How often the 15% Tax trap appears compared to the other traps.
+    How often the 15% Tax appears.
     Higher numbers make it more common. 0 removes it.
-    Only matters when Trap Chance is above 0.
+    Only used when Trap Chance is above 0.
     """
     display_name = "Tax 15% Trap Weight"
     range_start = 0
@@ -111,9 +128,9 @@ class Tax15Weight(Range):
 
 class Tax25Weight(Range):
     """
-    How often the 25% Tax trap appears compared to the other traps.
+    How often the 25% Tax appears.
     Higher numbers make it more common. 0 removes it.
-    Only matters when Trap Chance is above 0.
+    Only used when Trap Chance is above 0.
     """
     display_name = "Tax 25% Trap Weight"
     range_start = 0
@@ -122,36 +139,28 @@ class Tax25Weight(Range):
 
 class FrameSwapWeight(Range):
     """
-    How often the Frame Swap trap appears compared to the other traps.
+    How often the Frame Swap appears.
     Higher numbers make it more common. 0 removes it.
-    Only matters when Trap Chance is above 0.
+    Only used when Trap Chance is above 0.
     """
     display_name = "Frame Swap Trap Weight"
     range_start = 0
     range_end = 10
     default = 5
 
-class TrapChance(Range):
-    """
-    Percentage chance that any given filler item will be a trap (Tax or Frame Swap) instead of Mu.
-    """
-    display_name = "Trap Chance"
-    range_start = 0
-    range_end = 75
-    default = 0
-
 @dataclass
 class PMMOptions(PerGameCommonOptions):
     starting_game_pool: StartingGamePool
     starting_mu: StartingMu
+    disable_star_hints: DisableStarHints
     goal: Goal
     goal_rank: GoalRank
     goal_star_count: GoalStarCount
+    trap_chance: TrapChance
     tax5_weight: Tax5Weight
     tax15_weight: Tax15Weight
     tax25_weight: Tax25Weight
     frame_swap_weight: FrameSwapWeight
-    trap_chance: TrapChance
 
 option_groups = [
     OptionGroup(
@@ -159,12 +168,16 @@ option_groups = [
         [StartingGamePool, StartingMu],
     ),
     OptionGroup(
+        "Hint Options",
+        [DisableStarHints],
+    ),
+    OptionGroup(
         "Goal Options",
         [Goal, GoalRank, GoalStarCount],
     ),
     OptionGroup(
         "Trap Options",
-        [Tax5Weight, Tax15Weight, Tax25Weight, FrameSwapWeight, TrapChance],
+        [TrapChance, Tax5Weight, Tax15Weight, Tax25Weight, FrameSwapWeight],
     ),
 ]
 
@@ -172,8 +185,7 @@ option_presets = {
     "Vanilla": {
         "starting_game_pool": "vanilla",
         "starting_mu": 10000,
-        "goal": "rank",
-        "goal_rank": "game_master",
+        "goal": "all_pocketstation",
         "trap_chance": 0,
     },
     "Quick": {

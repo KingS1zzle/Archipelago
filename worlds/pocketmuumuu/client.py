@@ -179,6 +179,8 @@ class PocketMuuMuuClient(BizHawkClient):
                     current_time = current_time - seconds_today + target
                 elif name == FRAME_SWAP:
                     self.frameswap_queue += 1
+                elif name in items.hint_items and ctx.slot_data["disable_star_hints"] == 0:
+                    await ctx.send_msgs([{"cmd": "LocationScouts", "locations": [item.item + 997, item.item + 998, item.item + 999], "create_as_hint": 2}])
             await write(ctx.bizhawk_ctx, [
             (PMM_MU, current_mu.to_bytes(4, "little"), "MainRAM"),
             (PMM_CLOCK, current_time.to_bytes(4, "little"), "MainRAM"),
@@ -196,10 +198,14 @@ class PocketMuuMuuClient(BizHawkClient):
                 }],
             }])
 
+        writes = []
         new_checks = []
         for star_id, address, bit in locations.star_locations.values():
             if star_id not in ctx.checked_locations:
                 if star_ram[address - 0x01091C] & bit: new_checks.append(star_id)
+            else:
+                if star_ram[address - 0x01091C] & bit == 0:
+                    writes.append((address, bytes([star_ram[address - 0x01091C] | bit]), "MainRAM"))
 
         for hint_id, address, value in locations.hint_locations.values():
             if hint_id not in ctx.checked_locations:
@@ -209,7 +215,6 @@ class PocketMuuMuuClient(BizHawkClient):
             if rank_id not in ctx.checked_locations:
                 if rank[0] >= value: new_checks.append(rank_id)
         
-        writes = []
         received_ids = {item.item for item in ctx.items_received}
         if current_scene[0] == 6: #MuuMuu Park, place locations sent
             for table in PMM_PARK_UNLOCK:
@@ -266,7 +271,6 @@ class PocketMuuMuuClient(BizHawkClient):
             new_checks.append(locations.location_table[names.PG71_P])
             logger.info("You own 99 PocketGames and PocketTools! Baron Aloha sends you PG #71: Safe Buster.")
 
-        hint_ids = {hint_id for hint_id, address, value in locations.hint_locations.values()}
         for new_check_id in new_checks:
             if new_check_id not in ctx.locations_checked:
                 ctx.locations_checked.add(new_check_id)
@@ -275,8 +279,6 @@ class PocketMuuMuuClient(BizHawkClient):
                     f'New Check: {location} ({len(ctx.locations_checked)}/'
                     f'{len(ctx.missing_locations) + len(ctx.checked_locations)})')
                 await ctx.send_msgs([{"cmd": 'LocationChecks', "locations": [new_check_id]}])
-                if new_check_id in hint_ids and ctx.slot_data["disable_star_hints"] == 0:
-                    await ctx.send_msgs([{"cmd": "LocationScouts", "locations": [new_check_id - 3, new_check_id - 2, new_check_id - 1], "create_as_hint": 2}])
 
         goal_met = False
         if ctx.slot_data["goal"] == Goal.option_rank:
@@ -305,5 +307,4 @@ class PocketMuuMuuClient(BizHawkClient):
 #TODO
 #Find the address in which tells me which shop is currently open.
 #Create new option to section off PocketStation games that arnt wanted in the pool, might have to update custom stars to add up avaiable stars to the player.
-#Update stars for finishing/forfiting seads. Currently Player still needs to earn stars without reward.
 #Create new option for disabling stars based on prefrence.

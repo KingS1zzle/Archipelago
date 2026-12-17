@@ -36,9 +36,9 @@ class StartingMu(Range):
 
 class DisableStarHints(Toggle):
     """
-    When you buy a game specific hint from Baron you will always receive 3 hints.
+    When you receive a game specific hint you will always receive 3 hints.
     Each hint corresponds to what gets sent under that star's check.
-    If you rather keep the checks a secret, enable this option.
+    If you'd rather keep the checks a secret, enable this option.
     """
     display_name = "Disable Star Hints"
 
@@ -137,6 +137,50 @@ class Tax25Weight(Range):
     range_end = 10
     default = 5
 
+class MorningWeight(Range):
+    """
+    How often a Morning time change trap will appear.
+    Higher numbers make it more common. 0 removes it.
+    Only used when Trap Chance is above 0.
+    """
+    display_name = "Morning - Time Change Trap Weight"
+    range_start = 0
+    range_end = 10
+    default = 5
+
+class DayWeight(Range):
+    """
+    How often a Day time change trap will appear.
+    Higher numbers make it more common. 0 removes it.
+    Only used when Trap Chance is above 0.
+    """
+    display_name = "Day - Time Change Trap Weight"
+    range_start = 0
+    range_end = 10
+    default = 5
+
+class EveningWeight(Range):
+    """
+    How often an Evening time change trap will appear.
+    Higher numbers make it more common. 0 removes it.
+    Only used when Trap Chance is above 0.
+    """
+    display_name = "Evening - Time Change Trap Weight"
+    range_start = 0
+    range_end = 10
+    default = 5
+
+class NightWeight(Range):
+    """
+    How often a Night time change trap will appear.
+    Higher numbers make it more common. 0 removes it.
+    Only used when Trap Chance is above 0.
+    """
+    display_name = "Night - Time Change Trap Weight"
+    range_start = 0
+    range_end = 10
+    default = 5
+
 class FrameSwapWeight(Range):
     """
     How often the Frame Swap appears.
@@ -160,6 +204,10 @@ class PMMOptions(PerGameCommonOptions):
     tax5_weight: Tax5Weight
     tax15_weight: Tax15Weight
     tax25_weight: Tax25Weight
+    morning_weight: MorningWeight
+    day_weight: DayWeight
+    evening_weight: EveningWeight
+    night_weight: NightWeight
     frame_swap_weight: FrameSwapWeight
 
 option_groups = [
@@ -177,7 +225,7 @@ option_groups = [
     ),
     OptionGroup(
         "Trap Options",
-        [TrapChance, Tax5Weight, Tax15Weight, Tax25Weight, FrameSwapWeight],
+        [TrapChance, Tax5Weight, Tax15Weight, Tax25Weight, MorningWeight, DayWeight, EveningWeight, NightWeight, FrameSwapWeight],
     ),
 ]
 

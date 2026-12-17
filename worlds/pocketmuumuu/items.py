@@ -246,17 +246,17 @@ filler_items: Dict[str, int] = { #Money
     names.MU5000: 1613131908,
 }
 
-useful_items: Dict[str, int] = { #Time changes
-    names.T1: 1613131911,
-    names.T2: 1613131912,
-    names.T3: 1613131913,
-    names.T4: 1613131914,
+useful_items: Dict[str, int] = {
 }
 
 trap_items: Dict[str, int] = { #Traps
     names.TAX5: 1613131921,
     names.TAX15: 1613131922,
     names.TAX25: 1613131923,
+    names.T1: 1613131911,
+    names.T2: 1613131912,
+    names.T3: 1613131913,
+    names.T4: 1613131914,
     names.FS: 1613131924,
 }
 
@@ -285,7 +285,9 @@ item_table = {
 }
 
 def item_classification(name: str) -> ItemClassification: #Categorizing each section based on Progression/Filler/Trap/Useful
-    if name in game_unlock_items or name in tool_unlock_items or name in progression_construction or name == names.L_U:
+    if name in tool_unlock_items:
+        return ItemClassification.progression_skip_balancing
+    if name in game_unlock_items or name in progression_construction or name == names.L_U:
         return ItemClassification.progression
     if name == names.P3_U or name in lottery_items or name in filler_items:
         return ItemClassification.filler
@@ -295,10 +297,11 @@ def item_classification(name: str) -> ItemClassification: #Categorizing each sec
 
 def random_filler_item(world: PocketMuuMuuWorld) -> str:
     if world.random.randint(0, 99) < world.options.trap_chance:
-        trap_weights = [world.options.tax5_weight.value, world.options.tax15_weight.value,
-                        world.options.tax25_weight.value, world.options.frame_swap_weight.value]
+        trap_weights = [world.options.tax5_weight.value, world.options.tax15_weight.value, world.options.tax25_weight.value, 
+                        world.options.morning_weight.value, world.options.day_weight.value, world.options.evening_weight.value,
+                        world.options.night_weight.value, world.options.frame_swap_weight.value]
         if sum(trap_weights) > 0: #If traps are off, gives fillers instead
-            return world.random.choices([names.TAX5, names.TAX15, names.TAX25, names.FS], weights=trap_weights)[0]
+            return world.random.choices([names.TAX5, names.TAX15, names.TAX25, names.T1, names.T2, names.T3, names.T4, names.FS], weights=trap_weights)[0]
     return world.random.choice(list(filler_items))
 
 def new_item(world: PocketMuuMuuWorld, name: str) -> PMMItem:
